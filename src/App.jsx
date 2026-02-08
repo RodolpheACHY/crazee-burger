@@ -1,34 +1,38 @@
 import { useState } from "react";
-import reactLogo from "./assets/react.svg";
-import viteLogo from "/vite.svg";
-import "./App.css";
+import LoginPages from "./components/pages/LoginPage";
 
 function App() {
-  const [count, setCount] = useState(0);
+  // 1. On crée l'état pour stocker le contenu de l'input
+  const [prenom, setPrenom] = useState("");
 
+  // 2. La fonction qui sera appelée au clic sur le bouton
+  const handleDisplayAlert = () => {
+    alert(`Bonjour ${prenom} !`);
+  };
+
+  // 3. La fonction qui récupère chaque lettre tapée
+  const handleChange = (event) => {
+    setPrenom(event.target.value);
+  };
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Doffi</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
+    <div className="App">
+      <LoginPage />
+      <h1>Bienvenue chez nous !</h1>
+      <h2>Connectez-vous</h2>
+      <form>
+        <input
+          type="text"
+          placeholder="Entrez votre prénom..."
+          value={prenom}
+          onChange={handleChange}
+          required
+        />
+        <button type="submit" onClick={handleDisplayAlert}>
+          {" "}
+          Acccédez à votre espace{" "}
         </button>
-        <p>
-          Edit <code>src/App.jsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
+      </form>
+    </div>
   );
 }
 
