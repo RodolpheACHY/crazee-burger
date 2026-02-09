@@ -20,7 +20,9 @@ export default function LoginPage() {
     <div>
       <h1>Bienvenue chez nous</h1>
       <br />
+      <br />
       <h2>Connectez-vous</h2>
+      <br />
       <form action="submit" onSubmit={handleSubmit}>
         <input
           value={inputValue}
